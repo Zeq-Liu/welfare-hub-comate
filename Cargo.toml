@@ -1,0 +1,22 @@
+[package]
+name = "agent2api-wasm-comate"
+version = "0.1.1"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# 上游 SDK，与 ProvidersPlugin/Agent2Providers 的 wasm/sdk 同一份。
+# 用 git 依赖而不是 path，仓库单独 clone 下来也能构建。
+agent2api-wasm-sdk = { git = "https://github.com/ProvidersPlugin/Agent2Providers", branch = "main" }
+serde_json = "1"
+
+# 单插件仓库直接构建时用这份配置；在 workspace 里构建时以根 Cargo.toml 为准。
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
